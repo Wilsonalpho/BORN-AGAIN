@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Born Again - A Message of Hope</title>
+    <meta name="description" content="Discover what it means to be born again and how this truth can change your eternal future. A message from Jesus Christ.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        .kannada-text {
+            font-family: 'Noto Sans Kannada', sans-serif;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div id="app"></div>
+
+    <script>
+        // Simple state management
+        let state = {
+            visits: 0,
+            showStats: false,
+            language: 'english'
+        };
+
+        // Storage functions (using localStorage for hosted version)
+        async function loadVisits() {
+            try {
+                const visits = localStorage.getItem('page-visits');
+                state.visits = visits ? parseInt(visits) + 1 : 1;
+                localStorage.setItem('page-visits', state.visits.toString());
+            } catch (error) {
+                console.error('Error loading visits:', error);
+                state.visits = 1;
+            }
+            render();
+        }
+
+        function toggleStats() {
+            state.showStats = !state.showStats;
+            render();
+        }
+
+        function setLanguage(lang) {
+            state.language = lang;
+            render();
+        }
+
+        // Content in both languages
+        const content = {
+            english: {
+                title: 'Born Again',
+                heroTitle: 'What Does It Mean to Be Born Again?',
+                heroSubtitle: 'Take 2 minutes to discover this valuable truth that can change your life after death',
+                storyTitle: 'A Story from Jesus Himself',
+                storyIntro: "In this profound conversation, Jesus explains the spiritual rebirth that leads to eternal life. Let's read together:",
+                ctaTitle: 'This Message Changes Everything',
+                ctaText: 'Being "born again" means experiencing spiritual rebirth through faith in Jesus Christ. It\'s God\'s gift of eternal life to all who believe. This truth has the power to transform your life and secure your eternal future.',
+                footer: 'Share this message with others who need to hear it',
+                reference: 'John 3:1-21'
+            },
+            kannada: {
+                title: 'ಹೊಸದಾಗಿ ಹುಟ್ಟುವುದು',
+                heroTitle: 'ಹೊಸದಾಗಿ ಹುಟ್ಟುವುದು ಎಂದರೇನು?',
+                heroSubtitle: 'ಹೊಸದಾಗಿ ಹುಟ್ಟುವುದರ ಅರ್ಥವನ್ನು ತಿಳಿಯಲು ಮತ್ತು ಮರಣದ ನಂತರ ಇದು ನಿಮ್ಮ ಜೀವನವನ್ನು ಹೇಗೆ ಬದಲಾಯಿಸುತ್ತದೆ ಎಂದು ತಿಳಿಯಲು ನಿಮ್ಮ ಸಮಯದಿಂದ 2 ನಿಮಿಷಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ',
+                storyTitle: 'ಯೇಸು ಸ್ವತಃ ಹೇಳಿದ ಕಥೆ',
+                storyIntro: 'ಈ ಗಹನವಾದ ಸಂಭಾಷಣೆಯಲ್ಲಿ, ಯೇಸು ನಿತ್ಯಜೀವಕ್ಕೆ ಕಾರಣವಾಗುವ ಆತ್ಮೀಯ ಪುನರ್ಜನ್ಮವನ್ನು ವಿವರಿಸುತ್ತಾನೆ:',
+                ctaTitle: 'ಈ ಸಂದೇಶವು ಎಲ್ಲವನ್ನೂ ಬದಲಾಯಿಸುತ್ತದೆ',
+                ctaText: '"ಹೊಸದಾಗಿ ಹುಟ್ಟುವುದು" ಎಂದರೆ ಯೇಸು ಕ್ರಿಸ್ತನಲ್ಲಿನ ನಂಬಿಕೆಯ ಮೂಲಕ ಆತ್ಮೀಯ ಪುನರ್ಜನ್ಮವನ್ನು ಅನುಭವಿಸುವುದು. ಇದು ನಂಬುವ ಎಲ್ಲರಿಗೂ ದೇವರ ನಿತ್ಯಜೀವದ ಉಡುಗೊರೆಯಾಗಿದೆ. ಈ ಸತ್ಯವು ನಿಮ್ಮ ಜೀವನವನ್ನು ಪರಿವರ್ತಿಸುವ ಮತ್ತು ನಿಮ್ಮ ನಿತ್ಯ ಭವಿಷ್ಯವನ್ನು ಭದ್ರಪಡಿಸುವ ಶಕ್ತಿಯನ್ನು ಹೊಂದಿದೆ.',
+                footer: 'ಈ ಸಂದೇಶವನ್ನು ಕೇಳಬೇಕಾದ ಇತರರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ',
+                reference: 'ಯೋಹಾನ 3:1-21'
+            }
+        };
+
+        const scripture = {
+            english: `
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    Now there was a Pharisee, a man named <strong>Nicodemus</strong> who was a member of the Jewish ruling council. He came to Jesus at night and said, <em>"Rabbi, we know that you are a teacher who has come from God. For no one could perform the signs you are doing if God were not with him."</em>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    Jesus replied, <strong class="text-blue-700">"Very truly I tell you, no one can see the kingdom of God unless they are born again."</strong>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    <em>"How can someone be born when they are old?"</em> Nicodemus asked. <em>"Surely they cannot enter a second time into their mother's womb to be born!"</em>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    Jesus answered, <strong class="text-blue-700">"Very truly I tell you, no one can enter the kingdom of God unless they are born of water and the Spirit. Flesh gives birth to flesh, but the Spirit gives birth to spirit. You should not be surprised at my saying, 'You must be born again.'"</strong>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    <em>"The wind blows wherever it pleases. You hear its sound, but you cannot tell where it comes from or where it is going. So it is with everyone born of the Spirit."</em>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    <em>"How can this be?"</em> Nicodemus asked.
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    <em>"You are Israel's teacher,"</em> said Jesus, <em>"and do you not understand these things? Very truly I tell you, we speak of what we know, and we testify to what we have seen, but still you people do not accept our testimony. I have spoken to you of earthly things and you do not believe; how then will you believe if I speak of heavenly things?"</em>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    <em>"No one has ever gone into heaven except the one who came from heaven—the Son of Man. Just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up, that everyone who believes may have eternal life in him."</em>
+                </p>
+                
+                <div class="bg-white rounded-xl p-6 my-6 border-l-4 border-blue-600 shadow-md">
+                    <p class="text-gray-900 text-xl leading-relaxed font-semibold">
+                        <strong class="text-blue-700">"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."</strong>
+                    </p>
+                </div>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    <em>"For God did not send his Son into the world to condemn the world, but to save the world through him. Whoever believes in him is not condemned, but whoever does not believe stands condemned already because they have not believed in the name of God's one and only Son."</em>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4">
+                    <em>"This is the verdict: Light has come into the world, but people loved darkness instead of light because their deeds were evil. Everyone who does evil hates the light, and will not come into the light for fear that their deeds will be exposed. But whoever lives by the truth comes into the light, so that it may be seen plainly that what they have done has been done in the sight of God."</em>
+                </p>
+            `,
+            kannada: `
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    ಫರಿಸಾಯರಲ್ಲಿ ಯೆಹೂದ್ಯರ ಹಿರೀಸಭೆಯವನಾದ <strong>ನಿಕೊದೇಮನೆಂಬ</strong> ಒಬ್ಬ ಮನುಷ್ಯನಿದ್ದನು. ಅವನು ರಾತ್ರಿಯಲ್ಲಿ ಯೇಸುವಿನ ಬಳಿಗೆ ಬಂದು ಆತನಿಗೆ - <em>ಗುರುವೇ, ನೀನು ದೇವರ ಕಡೆಯಿಂದ ಬಂದ ಬೋಧಕನೆಂದು ಬಲ್ಲೆವು. ನೀನು ಮಾಡುವಂಥ ಈ ಸೂಚಕಕಾರ್ಯಗಳನ್ನು ದೇವರ ಸಹಾಯವಿಲ್ಲದೆ ಮಾಡುವದು ಯಾರಿಂದಲೂ ಆಗದು</em> ಎಂದು ಹೇಳಿದನು.
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    ಅದಕ್ಕೆ ಯೇಸು - <strong class="text-blue-700">ನಾನು ನಿನಗೆ ನಿಜನಿಜವಾಗಿ ಹೇಳುತ್ತೇನೆ, ಒಬ್ಬನು ಹೊಸದಾಗಿ ಹುಟ್ಟದಿದ್ದರೆ ಅವನು ದೇವರ ರಾಜ್ಯವನ್ನು ಕಾಣಲಾರನು</strong> ಅಂದನು.
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    ನಿಕೊದೇಮನು ಆತನನ್ನು - <em>ಮನುಷ್ಯನು ಮುದುಕನಾದ ಮೇಲೆ ಹುಟ್ಟುವದು ಹೇಗೆ? ಅವನು ತನ್ನ ತಾಯಿಯ ಗರ್ಭದಲ್ಲಿ ತಿರಿಗಿ ಸೇರಿ ಹುಟ್ಟುವದಾದೀತೇ?</em> ಎಂದು ಕೇಳಿದನು.
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    ಅದಕ್ಕೆ ಯೇಸು - <strong class="text-blue-700">ನಾನು ನಿನಗೆ ನಿಜನಿಜವಾಗಿ ಹೇಳುತ್ತೇನೆ, ಒಬ್ಬನು ನೀರಿನಿಂದಲೂ ಆತ್ಮನಿಂದಲೂ ಹುಟ್ಟದಿದ್ದರೆ ದೇವರ ರಾಜ್ಯಕ್ಕೆ ಸೇರಲಾರನು. ದೇಹದಿಂದ ಹುಟ್ಟಿದ್ದು ದೇಹವೇ; ಆತ್ಮನಿಂದ ಹುಟ್ಟಿದ್ದು ಆತ್ಮವೇ. ನೀವು ಹೊಸದಾಗಿ ಹುಟ್ಟಬೇಕು ಎಂದು ನಾನು ನಿನಗೆ ಹೇಳಿದ್ದರಿಂದ ಆಶ್ಚರ್ಯಪಡಬೇಡ.</strong>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    <em>ಗಾಳಿಯು ಮನಸ್ಸು ಬಂದ ಕಡೆ ಬೀಸುತ್ತದೆ; ಅದರ ಸಪ್ಪಳವನ್ನು ಕೇಳುತ್ತೀ; ಆದರೆ ಅದು ಎಲ್ಲಿಂದ ಬರುತ್ತದೋ ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತದೋ ನಿನಗೆ ತಿಳಿಯದು; ಆತ್ಮನಿಂದ ಹುಟ್ಟಿದವರೆಲ್ಲರು ಅದರಂತೆಯೇ</em> ಅಂದನು.
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    ಅದಕ್ಕೆ ನಿಕೊದೇಮನು - <em>ಇದು ಆಗುವದು ಹೇಗೆ?</em> ಅಂದಾಗ ಯೇಸು ಅವನಿಗೆ ಹೇಳಿದ್ದೇನಂದರೆ - <em>ಇಸ್ರಾಯೇಲ್ ಜನಕ್ಕೆ ಬೋಧಕನಾಗಿರುವ ನಿನಗೆ ಇದು ತಿಳಿಯುವದಿಲ್ಲವೋ? ನಿನಗೆ ನಿಜನಿಜವಾಗಿ ಹೇಳುತ್ತೇನೆ, ತಿಳಿದದ್ದನ್ನು ಹೇಳುತ್ತೇವೆ, ನೋಡಿದ್ದಕ್ಕೆ ಸಾಕ್ಷಿಕೊಡುತ್ತೇವೆ; ನೀವು ನಮ್ಮ ಸಾಕ್ಷಿಯನ್ನು ಒಪ್ಪುವದಿಲ್ಲ.</em>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    <em>ನಾನು ಭೂಲೋಕದಲ್ಲಿ ನಡೆಯುವ ಕಾರ್ಯಗಳನ್ನು ಕುರಿತು ನಿಮಗೆ ಹೇಳುವಾಗ ನೀವು ನಂಬದೆಹೋದರೆ ಪರಲೋಕದ ಕಾರ್ಯಗಳನ್ನು ಕುರಿತು ನಿಮಗೆ ಹೇಳಿದರೆ ಹೇಗೆ ನಂಬೀರಿ? ಪರಲೋಕದಿಂದ ಇಳಿದುಬಂದವನೇ ಅಂದರೆ ಮನುಷ್ಯಕುಮಾರನೇ ಹೊರತು ಮತ್ತಾರೂ ಪರಲೋಕಕ್ಕೆ ಏರಿಹೋದವನಲ್ಲ. ಇದಲ್ಲದೆ [ಜನರು ನೋಡಿ ಜೀವದಿಂದುಳಿಯಬೇಕೆಂದು] ಮೋಶೆಯು ಅಡವಿಯಲ್ಲಿ ಆ ಸರ್ಪವನ್ನು ಎತ್ತರದಲ್ಲಿಟ್ಟ ಹಾಗೆಯೇ ಮನುಷ್ಯಕುಮಾರನು ತನ್ನನ್ನು ನಂಬುವವರೆಲ್ಲರೂ ನಿತ್ಯಜೀವವನ್ನು ಪಡೆಯಬೇಕೆಂದು ಎತ್ತರದಲ್ಲಿಡಲ್ಪಡಬೇಕು.</em>
+                </p>
+                
+                <div class="bg-white rounded-xl p-6 my-6 border-l-4 border-blue-600 shadow-md">
+                    <p class="text-gray-900 text-xl leading-relaxed font-semibold kannada-text">
+                        <strong class="text-blue-700">ದೇವರು ಲೋಕದ ಮೇಲೆ ಎಷ್ಟೋ ಪ್ರೀತಿಯನ್ನಿಟ್ಟು ತನ್ನ ಒಬ್ಬನೇ ಮಗನನ್ನು ಕೊಟ್ಟನು; ಆತನನ್ನು ನಂಬುವ ಒಬ್ಬನಾದರೂ ನಾಶವಾಗದೆ ಎಲ್ಲರೂ ನಿತ್ಯಜೀವವನ್ನು ಪಡೆಯಬೇಕೆಂದು ಆತನನ್ನು ಕೊಟ್ಟನು.</strong>
+                    </p>
+                </div>
+                
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    <em>ದೇವರು ತನ್ನ ಮಗನ ಮುಖಾಂತರ ಲೋಕಕ್ಕೆ ರಕ್ಷಣೆಯಾಗಬೇಕೆಂದು ಆತನನ್ನು ಕಳುಹಿಸಿಕೊಟ್ಟನೇ ಹೊರತು ತೀರ್ಪುಮಾಡುವದಕ್ಕಾಗಿ ಕಳುಹಿಸಲಿಲ್ಲ. ಆತನನ್ನು ನಂಬುವವನಿಗೆ ತೀರ್ಪು ಆಗುವದಿಲ್ಲ; ಆದರೆ ನಂಬದವನಿಗೆ ದೇವರ ಒಬ್ಬನೇ ಮಗನ ಹೆಸರನ್ನು ನಂಬದೆಹೋದದರಿಂದ ಆಗಲೇ ತೀರ್ಪು ಆಗಿಹೋಯಿತು.</em>
+                </p>
+                
+                <p class="text-gray-800 leading-relaxed mb-4 kannada-text">
+                    <em>ಆ ತೀರ್ಪು ಏನಂದರೆ - ಬೆಳಕು ಲೋಕಕ್ಕೆ ಬಂದಿದ್ದರೂ ಮನುಷ್ಯರ ಕೃತ್ಯಗಳು ಕೆಟ್ಟವುಗಳಾಗಿರುವದರಿಂದ ಅವರು ಬೆಳಕಿಗಿಂತ ಕತ್ತಲೆಯನ್ನೇ ಹೆಚ್ಚಾಗಿ ಪ್ರೀತಿಸಿದರು. ಕೆಟ್ಟದ್ದನ್ನು ಮಾಡುವವರು ಬೆಳಕನ್ನು ಸಹಿಸುವದಿಲ್ಲ, ತಮ್ಮ ಕೃತ್ಯಗಳು ದುಷ್ಕೃತ್ಯಗಳಾಗಿ ತೋರಿಬಂದಾವೆಂದು ಬೆಳಕಿಗೆ ಬರುವದಿಲ್ಲ; ಆದರೆ ಸತ್ಯವನ್ನು ಅನುಸರಿಸಿ ನಡೆಯುವವನು ತಾನು ದೇವರಿಂದ ನಡಿಸಿಕೊಂಡು ತನ್ನ ಕೃತ್ಯಗಳನ್ನು ಮಾಡಿದ್ದೇನೆಂದು ತೋರಿಬರುವಂತೆ ಬೆಳಕಿಗೆ ಬರುತ್ತಾನೆ.</em>
+                </p>
+            `
+        };
+
+        // Render function
+        function render() {
+            const lang = state.language;
+            const c = content[lang];
+            
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <!-- Header -->
+                <div class="bg-white shadow-sm border-b border-gray-100">
+                    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between flex-wrap gap-4">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                            <span class="text-lg font-semibold text-gray-800 ${lang === 'kannada' ? 'kannada-text' : ''}">${c.title}</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex gap-2">
+                                <button onclick="setLanguage('english')" class="px-3 py-1 rounded-lg text-sm font-medium transition-colors ${lang === 'english' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+                                    English
+                                </button>
+                                <button onclick="setLanguage('kannada')" class="px-3 py-1 rounded-lg text-sm font-medium transition-colors kannada-text ${lang === 'kannada' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}">
+                                    ಕನ್ನಡ
+                                </button>
+                            </div>
+                            <button onclick="toggleStats()" class="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                                ${state.showStats ? 'Hide' : 'Show'} Stats
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Display -->
+                ${state.showStats ? `
+                <div class="bg-blue-600 text-white">
+                    <div class="max-w-4xl mx-auto px-6 py-3 text-center">
+                        <p class="text-sm font-medium">
+                            <span class="font-bold text-lg">${state.visits}</span> ${state.visits === 1 ? 'person has' : 'people have'} viewed this message
+                        </p>
+                    </div>
+                </div>
+                ` : ''}
+
+                <!-- Main Content -->
+                <div class="max-w-4xl mx-auto px-6 py-12">
+                    <!-- Hero Section -->
+                    <div class="text-center mb-12">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight ${lang === 'kannada' ? 'kannada-text' : ''}">
+                            ${c.heroTitle}
+                        </h1>
+                        <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed ${lang === 'kannada' ? 'kannada-text' : ''}">
+                            ${c.heroSubtitle}
+                        </p>
+                    </div>
+
+                    <!-- Introduction Card -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2 ${lang === 'kannada' ? 'kannada-text' : ''}">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                            ${c.storyTitle}
+                        </h2>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-4 ${lang === 'kannada' ? 'kannada-text' : ''}">
+                            ${c.storyIntro}
+                        </p>
+                    </div>
+
+                    <!-- Scripture Content -->
+                    <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl shadow-xl p-8 md:p-10 border border-blue-100">
+                        <div class="prose prose-lg max-w-none">
+                            ${scripture[lang]}
+                            <p class="text-right text-gray-600 font-semibold mt-6 ${lang === 'kannada' ? 'kannada-text' : ''}">
+                                — ${c.reference}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <div class="mt-12 text-center bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl shadow-xl p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-4 ${lang === 'kannada' ? 'kannada-text' : ''}">
+                            ${c.ctaTitle}
+                        </h3>
+                        <p class="text-lg leading-relaxed opacity-95 max-w-2xl mx-auto ${lang === 'kannada' ? 'kannada-text' : ''}">
+                            ${c.ctaText}
+                        </p>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="mt-8 text-center text-gray-500 text-sm">
+                        <p class="${lang === 'kannada' ? 'kannada-text' : ''}">
+                            ${c.footer}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize
+        window.onload = function() {
+            loadVisits();
+        };
+    </script>
+</body>
+</html>
